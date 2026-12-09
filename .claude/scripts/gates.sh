@@ -202,10 +202,39 @@ if [ "$LEVEL" = "deep" ]; then
   # impossible for an agent to argue with. Add your own below.
   printf '\n=== gate: architecture ===\n'
   ARCH_FAIL=0
-  # Example rule: nothing outside src/db may import the raw database client.
-  # if grep -rn "from '.*db/client'" src --include='*.ts' | grep -v '^src/db/'; then
-  #   c_red "architecture: db/client imported outside src/db"; ARCH_FAIL=1
-  # fi
+  # Reel Good rule: TMDB_API_KEY is server-only. Only lib/tmdb.ts may read it.
+  arch_fail() { c_red "architecture: $1"; ARCH_FAIL=1; }
+
+  # 1. No other source file reads the key (tests may stub it).
+  hits=$(grep -rn "TMDB_API_KEY" app components lib next.config.ts 2>/dev/null \
+    | grep -v '^lib/tmdb\.ts:' | grep -v '^lib/tmdb\.test\.ts:' \
+    | grep -v '^components/setup-notice\.tsx:' || true)
+  [ -n "$hits" ] && arch_fail "TMDB_API_KEY referenced outside lib/tmdb.ts:
+$hits"
+
+  # 2. The key is never exposed with a public prefix or inlined by next.config.
+  hits=$(grep -rnE "NEXT_PUBLIC_[A-Z_]*(TMDB|API|KEY)" app components lib next.config.ts .env.example 2>/dev/null || true)
+  [ -n "$hits" ] && arch_fail "public env variable looks like a TMDB or API key:
+$hits"
+  hits=$(grep -nE "^[[:space:]]*env[[:space:]]*:" next.config.ts 2>/dev/null || true)
+  [ -n "$hits" ] && arch_fail "next.config.ts env block inlines values into the client bundle:
+$hits"
+
+  # 3. lib/tmdb.ts keeps its server-only guard.
+  grep -qE "^import ['\"]server-only['\"];?" lib/tmdb.ts 2>/dev/null \
+    || arch_fail "lib/tmdb.ts must import server-only"
+
+  # 4. No client component imports the TMDB module.
+  for f in $(grep -rlE "^['\"]use client['\"]" app components lib --include='*.ts' --include='*.tsx' 2>/dev/null); do
+    if grep -nE "from ['\"](@/lib/tmdb|(\.{1,2}/)+(lib/)?tmdb)['\"]" "$f"; then
+      arch_fail "client component imports lib/tmdb: $f"
+    fi
+  done
+
+  # 5. No environment file is tracked except .env.example.
+  hits=$(git ls-files 2>/dev/null | grep -E '(^|/)\.env' | grep -vE '(^|/)\.env\.example$' || true)
+  [ -n "$hits" ] && arch_fail "environment file is tracked by git:
+$hits"
   if [ "$ARCH_FAIL" -eq 0 ]; then
     c_green "PASS  architecture"; PASSED=$((PASSED + 1))
   else

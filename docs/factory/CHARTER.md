@@ -10,14 +10,14 @@ not continuously.
 Set this to `ready` only after reviewing every section:
 
 ```
-CHARTER_STATUS: incomplete
+CHARTER_STATUS: ready
 ```
 
 ---
 
 ## 1. Tier
 
-Delete all but one. This single choice sets how much autonomy every routine gets.
+This single choice sets how much autonomy every routine gets. Reel Good uses `greenfield`.
 
 | Tier | Means | Autonomy |
 |---|---|---|
@@ -27,7 +27,7 @@ Delete all but one. This single choice sets how much autonomy every routine gets
 | `client-production` | Someone else's business depends on this. | Narrow. Short loops, no unattended merges, everything read. |
 
 ```
-TIER: <choose one tier>
+TIER: greenfield
 ```
 
 **Why the tier and not the difficulty:** autonomy tracks who gets hurt when it is wrong.
@@ -43,19 +43,29 @@ these is forced to `deep` gates and a human read, and may never be auto-merged.
 
 ```
 LOAD_BEARING:
-  - "src/auth/**"
-  - "src/payments/**"
-  - "**/migrations/**"
-  - "**/*.sql"
+  # Secrets: TMDB_API_KEY must stay server-only.
+  - ".env"
+  - ".env.*"
+  - "**/.env"
+  - "**/.env.*"
+  # The only module that may read TMDB_API_KEY and call TMDB.
+  - "lib/tmdb.ts"
+  # Dependencies and build config.
+  - "package.json"
+  - "package-lock.json"
+  # CI and deploy.
   - ".github/workflows/**"
+  # Factory policy.
+  - "docs/factory/**"
   - ".factory/**"
   - ".claude/**"
   - ".agents/**"
   - ".codex/**"
   - "AGENTS.md"
+  - "CLAUDE.md"
 ```
 
-`.claude/**` is on the list on purpose. An agent that can rewrite the factory's own rules
+`.env.example` is covered by `.env.*` on purpose. `.claude/**` is on the list on purpose. An agent that can rewrite the factory's own rules
 has no constraints at all.
 
 ---
@@ -82,23 +92,28 @@ Be specific. Vague entries produce vague triage.
 
 ```
 AUTOMATABLE:
-  - Dependency bumps that pass full gates
+  - Small movie-browsing UI features that a human approved in the issue. They must change
+    only app/** and components/**, touch 5 files or fewer, add no dependency, and not
+    change how TMDB data or TMDB_API_KEY is accessed. Examples: layout, sorting or
+    filtering of data already returned by lib/tmdb.ts, empty and loading states, card
+    and detail-page presentation.
   - Lint, format, and type-only fixes
   - Documentation and comment corrections
-  - Test coverage added to existing untested functions
+  - Test coverage added to existing untested functions (new test files only)
   - Single-file bug fixes with a reproducible failing test
-  - Mechanical migration steps listed in docs/factory/MIGRATION.md
 
 NEEDS_SPEC:
-  - Anything adding a user-visible feature
+  - Any UI feature that a human has not approved
   - Anything changing a public API or exported type signature
   - Anything touching more than 5 files
-  - Anything a load-bearing path
+  - Anything that needs new data from TMDB, which means a change to lib/tmdb.ts
+  - Anything touching a load-bearing path
 
 NEVER_AUTOMATE:
   - Merge decisions
-  - Architectural direction and dependency choices
+  - Architectural direction and dependency choices, including dependency bumps
   - Product intent: whether a feature should exist at all
+  - Anything that exposes TMDB_API_KEY to client code, client bundles, logs, or git
   - Anything the charter does not cover (default deny)
 ```
 
@@ -167,6 +182,6 @@ Constraints set once become either a permanent tax or a permanent hole. Review t
   trusted. Record what the gate missed.
 
 ```
-LAST_REVIEWED: <YYYY-MM-DD>
-NEXT_REVIEW: <YYYY-MM-DD>
+LAST_REVIEWED: 2026-12-09
+NEXT_REVIEW: 2027-01-09
 ```

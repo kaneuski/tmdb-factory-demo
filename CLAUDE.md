@@ -1,24 +1,36 @@
-# <PROJECT NAME>
+# Reel Good
 
-<One paragraph: what this is and who depends on it.>
+Reel Good is a small Next.js (App Router, TypeScript) site for browsing movies with data
+from TMDB. It is a greenfield demo for the software factory. No users depend on it yet.
 
 ## Commands
 
 ```bash
-<install>        # e.g. pnpm install
-<dev>            # e.g. pnpm dev
-<test>           # e.g. pnpm test
+npm install                       # install
+npm run dev                       # dev server
+npm test                          # vitest
+npm run typecheck                 # tsc --noEmit
+npm run lint                      # eslint
+npm run build                     # next build
 ./.claude/scripts/gates.sh full   # the factory's deterministic verdict
 ```
 
 ## How you talk
-Use approachable English - aligned wih the ASD-STE100 Simplified Technical English standard.
-
+Use approachable English - aligned with the ASD-STE100 Simplified Technical English standard.
 
 ## Conventions
 
-<Language, framework, module layout, patterns to follow, patterns to avoid.
-Keep this short and specific. Vague style guidance produces vague code.>
+- Language: TypeScript, React 19, Next.js App Router. Use the `@/` import alias.
+- Layout: pages in `app/`, shared UI in `components/`, TMDB access in `lib/tmdb.ts`.
+- Pages and components are server components by default. Add `"use client"` only when
+  you need state or browser APIs. A client component must never import `lib/tmdb.ts`.
+- `TMDB_API_KEY` is server-only. Only `lib/tmdb.ts` may read it. Never use a
+  `NEXT_PUBLIC_` name for it, never log it, never put it in `next.config.ts`.
+- Do not edit these without a human: `.env*`, `lib/tmdb.ts`, `package.json`,
+  `package-lock.json`, `.github/workflows/**`, and factory policy (see
+  `docs/factory/CHARTER.md`). Do not add dependencies.
+- Use `TMDB_USE_MOCKS=true` for local work and tests. Do not call TMDB in tests.
+- Add a new test file for new behavior. Do not change an existing test.
 
 ---
 
