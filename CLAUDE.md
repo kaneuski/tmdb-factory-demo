@@ -11,6 +11,10 @@
 ./.claude/scripts/gates.sh full   # the factory's deterministic verdict
 ```
 
+## How you talk
+Use approachable English - aligned wih the ASD-STE100 Simplified Technical English standard.
+
+
 ## Conventions
 
 <Language, framework, module layout, patterns to follow, patterns to avoid.
