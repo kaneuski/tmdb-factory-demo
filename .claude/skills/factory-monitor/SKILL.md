@@ -34,8 +34,8 @@ can decide whether they should become required.
 Group by severity. Do not file an issue per transitive dependency; that is noise that
 trains people to ignore the sweep.
 
-**4. Queue staleness.** Query live GitHub labels and issue timestamps. Use `QUEUE.md` only
-as supporting history:
+**4. Queue staleness.** Query live GitHub labels and issue timestamps. Use the run records
+under `docs/factory/runs/` as supporting history:
    - `in-progress` with no new commit or run record for 2 hours → flag the deterministic
      claim branch for human recovery; do not delete or take it over automatically
    - `awaiting-review` for more than 7 days → the human review queue is the bottleneck,

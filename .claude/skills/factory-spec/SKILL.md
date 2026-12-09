@@ -75,9 +75,8 @@ testable, and small enough to review in one sitting.
 
 Once approved, create or update one GitHub issue per slice and apply
 `factory:ready-to-implement`. Create or update its `factory-handoff:v1` comment with the
-approved `done_when`, expected files, gate level, and confidence. Also write each slice into
-the `QUEUE.md` snapshot. The issue label and comment are the handoff back to the unattended
-part of the factory.
+approved `done_when`, expected files, gate level, and confidence. The issue label and
+comment are the handoff back to the unattended part of the factory.
 
 **STOP. Ask for approval before writing the queue entries.**
 

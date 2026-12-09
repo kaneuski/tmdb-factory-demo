@@ -11,9 +11,9 @@ stop and ask. Silence is not permission.
 
 The live work queue is the repository's GitHub issues, their `factory:*` labels, and the
 latest `factory-handoff:v1` comment written by triage or spec. The comment carries
-`done_when`, expected files, gate level, and confidence. `docs/factory/QUEUE.md` is an
-auditable snapshot, not a synchronization primitive. An unmerged snapshot must never block
-a later routine from seeing or understanding labeled work.
+`done_when`, expected files, gate level, and confidence. No file in the repository holds
+queue state. A pull request that is not merged must never block a later routine from seeing
+or understanding labeled work.
 
 ## Non-negotiable rules
 
@@ -98,4 +98,4 @@ the appropriate label and record why.
 
 Every run writes one new file under `docs/factory/runs/`; routines never append to a shared
 log. Use the format in `docs/factory/runs/README.md`. Pull request bodies and GitHub labels
-carry the operational handoff. `QUEUE.md` and `STATE.md` are human-readable snapshots.
+carry the operational handoff. `STATE.md` is a human-readable snapshot.

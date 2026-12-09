@@ -64,7 +64,6 @@ and [CONTRACT.md](CONTRACT.md) disagree, the contract wins.
 | [CHARTER.md](CHARTER.md) | Human-owned risk, scope, autonomy, and stop decisions |
 | [CONTRACT.md](CONTRACT.md) | Shared rules for Claude Code and Codex |
 | [GITHUB.md](GITHUB.md) | Queue-label and repository-enforcement setup |
-| [QUEUE.md](QUEUE.md) | Reviewable queue snapshot; GitHub labels remain live state |
 | [STATE.md](STATE.md) | Compact human-readable health snapshot |
 | [DECISIONS.md](DECISIONS.md) | Accepted constraint changes and their evidence |
 | [`runs/`](runs/README.md) | One immutable record per execution |

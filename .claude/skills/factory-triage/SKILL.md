@@ -1,6 +1,6 @@
 ---
 name: factory-triage
-description: Classify incoming issues into the live GitHub label queue, reproduce where cheap, and write an auditable QUEUE.md snapshot. Use when triaging a backlog, running the scheduled triage routine, or deciding what the factory should pick up next.
+description: Classify incoming issues into the live GitHub label queue, reproduce where cheap, and write a run record. Use when triaging a backlog, running the scheduled triage routine, or deciding what the factory should pick up next.
 ---
 
 # Factory triage
@@ -13,8 +13,8 @@ never merged code. You do not write implementation code in this skill.
 1. Read `docs/factory/CONTRACT.md`, then `docs/factory/CHARTER.md`. The charter defines the tier, what is automatable, and what is
    load-bearing. **If the charter does not cover an item, the answer is `needs-info`, not
    a guess.** Silence in the charter means stop.
-2. Query GitHub issue labels for current state. `docs/factory/QUEUE.md` is a snapshot and
-   may lag while a triage PR is open. Do not use it to override a live label.
+2. Query GitHub issue labels for current state. The live labels and handoff comments are
+   the only queue. No file in the repository holds queue state.
 
 ## Gathering work
 
@@ -59,24 +59,21 @@ Rules that override your judgment:
   slower path.** A misrouted `ready-to-spec` costs one human read. A misrouted
   `ready-to-implement` costs an agent building the wrong thing at volume.
 
-## Writing a queue entry
+## Deciding the handoff fields
 
-Rebuild the affected portion of `docs/factory/QUEUE.md` in this exact format. One block per
-item. This is an audit snapshot, not the handoff to implementation.
+The handoff comment (see "Labelling") is the queue entry. Decide these fields for each
+item. The contract defines the comment format.
 
-```
-## FQ-<issue-number>: <title>
-- disposition: ready-to-implement
-- source: https://github.com/<owner>/<repo>/issues/<n>
-- last_triaged: 2026-08-16
-- repro: confirmed | not-attempted (<reason>) | failed (<what happened>)
-- files_expected: src/foo.ts, src/foo.test.ts
-- load_bearing: false
-- gate_level: full
-- done_when: <a condition a machine or a reader can check, not "the bug is fixed">
-- confidence: high | medium | low
-- notes: <the one thing the next stage most needs to know>
-```
+- `disposition`
+- `repro`: confirmed | not-attempted (<reason>) | failed (<what happened>). Add this line
+  to the comment after the contract fields.
+- `files_expected`: for example `src/foo.ts, src/foo.test.ts`
+- `load_bearing`: true | false
+- `gate_level`: fast | full | deep
+- `done_when`: a condition a machine or a reader can check, not "the bug is fixed"
+- `confidence`: high | medium | low
+- `notes`: the one thing the next stage most needs to know. Add this line to the comment
+  after the contract fields.
 
 `done_when` is the most important field. If you cannot write a checkable one, the item is
 not `ready-to-implement` no matter how simple it looks. "Users can log in again" is not
@@ -91,7 +88,7 @@ preserve the `factory:monitor` provenance label when present.
 
 The label plus the handoff comment are the operational handoff. If labels are missing, stop
 and ask a human to run `./.factory/scripts/bootstrap-github.sh --apply`. Never claim triage
-succeeded when only the Markdown snapshot changed.
+succeeded when only a run record changed.
 
 Create or update one compact issue comment marked `<!-- factory-handoff:v1 -->`. For a
 ready item, include disposition, `done_when`, `files_expected`, `load_bearing`, `gate_level`,
@@ -111,8 +108,8 @@ Write one unique run record under `docs/factory/runs/` using the documented form
 - anything the charter did not cover, listed explicitly as **charter gaps**, because those
   are the highest-value thing for a human to read
 
-Open a PR containing the queue snapshot and run record. A later implementation routine does
-not wait for this PR to merge; it reads the live labels and handoff comments. Then stop. Do
+Open a PR containing the run record. A later implementation routine does not wait for this
+PR to merge; it reads the live labels and handoff comments. Then stop. Do
 not proceed to implementation in the same run, even for items you just marked
 `ready-to-implement`. The labeled handoff is the deliverable. Separating discovery from
 execution keeps a bad triage decision from becoming a hundred bad commits.

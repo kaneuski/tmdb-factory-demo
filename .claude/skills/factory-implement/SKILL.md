@@ -14,7 +14,7 @@ Batching items is how a single wrong assumption becomes a wide diff nobody can r
 1. Read `docs/factory/CONTRACT.md`, then `docs/factory/CHARTER.md`.
 2. Query GitHub for open issues labeled `factory:ready-to-implement`. The live label is
    authoritative; read the latest `factory-handoff:v1` comment for `done_when`, expected
-   files, gate level, and confidence. `QUEUE.md` is only a snapshot. If the handoff is
+   files, gate level, and confidence. If the handoff is
    missing, duplicated, malformed, or inconsistent with the charter, move the issue to
    `factory:needs-info` and stop. If running locally without GitHub access, stop unless a
    human explicitly selects an item for an interactive run.

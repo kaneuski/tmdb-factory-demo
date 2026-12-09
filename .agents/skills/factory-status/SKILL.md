@@ -6,6 +6,6 @@ description: Show the factory control room from live GitHub labels, open PRs, re
 # Factory status for Codex
 
 Read `docs/factory/CONTRACT.md`, then follow the report workflow in
-`.claude/commands/factory.md`. Live GitHub labels and PRs outrank the Markdown snapshots.
+`.claude/commands/factory.md`. Live GitHub labels and PRs outrank the Markdown snapshot.
 This skill reports only; it never merges, approves, labels, or closes work.
 

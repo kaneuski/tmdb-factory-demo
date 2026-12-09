@@ -8,7 +8,7 @@ them, quickly.
 
 Read `docs/factory/CONTRACT.md` and `docs/factory/CHARTER.md`. Query open issues with
 `factory:*` labels and open factory PRs, then read the newest records under
-`docs/factory/runs/`. Treat `QUEUE.md` and `STATE.md` as snapshots only.
+`docs/factory/runs/`. Treat `STATE.md` as a snapshot only.
 
 If the user passed an argument, handle it:
 

@@ -27,9 +27,8 @@ For first-time setup and the local dry run, follow `docs/factory/README.md`.
 
 ## Read first
 
-The live queue is GitHub issue labels plus `factory-handoff:v1` comments.
-`docs/factory/QUEUE.md` is a snapshot for humans and audit, so an unmerged snapshot must
-never be used as the handoff between routines.
+The live queue is GitHub issue labels plus `factory-handoff:v1` comments. There is no
+queue file in the repository. Durable evidence lives in `docs/factory/runs/`.
 
 ## Non-negotiable
 
