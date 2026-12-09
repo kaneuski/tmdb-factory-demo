@@ -16,7 +16,19 @@ npm run build                     # next build
 ```
 
 ## How you talk
+## How you talk and write
 Use approachable English - aligned with the ASD-STE100 Simplified Technical English standard.
+This rule applies to chat replies **and** to every file you write for people to read: specs,
+run records, issue and PR text, commit messages, and docs. It does not apply to code.
+
+Write for a reader who has no context:
+- Use short sentences. Give one idea in each sentence. Use active voice.
+- Use simple words. Use the same word for the same thing every time.
+- Start each file with "What this file is".
+- Define each technical term the first time you use it, or list the terms near the top.
+- Say what a name means in plain words, for example "browser storage (`localStorage`)".
+- Do not use abstract words when a concrete word is available.
+
 
 ## Conventions
 
