@@ -35,7 +35,7 @@ Group by severity. Do not file an issue per transitive dependency; that is noise
 trains people to ignore the sweep.
 
 **4. Queue staleness.** Query live GitHub labels and issue timestamps. Use the run records
-under `docs/factory/runs/` as supporting history:
+under `.factory-runs/` as supporting history:
    - `in-progress` with no new commit or run record for 2 hours → flag the deterministic
      claim branch for human recovery; do not delete or take it over automatically
    - `awaiting-review` for more than 7 days → the human review queue is the bottleneck,
@@ -79,7 +79,7 @@ two conditions mean the factory should stop producing, and the severity should s
 
 ## Report
 
-Write one unique `monitor` run record under `docs/factory/runs/`:
+Write one unique `monitor` run record under `.factory-runs/`:
 
 - one line per finding with its issue link
 - the current queue depth by disposition

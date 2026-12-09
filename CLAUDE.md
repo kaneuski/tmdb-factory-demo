@@ -28,7 +28,7 @@ For first-time setup and the local dry run, follow `docs/factory/README.md`.
 ## Read first
 
 The live queue is GitHub issue labels plus `factory-handoff:v1` comments. There is no
-queue file in the repository. Durable evidence lives in `docs/factory/runs/`.
+queue file in the repository. Durable evidence lives in `.factory-runs/`.
 
 ## Non-negotiable
 
@@ -60,7 +60,7 @@ judgment at once. When that queue is full, producing more is not progress.
 
 ## State lives in files, not conversations
 
-Write one immutable record under `docs/factory/runs/` using its documented format. Update
+Write one immutable record under `.factory-runs/` using its documented format. Update
 GitHub labels for operational state. Sessions end and transcripts are not the queue.
 
 ## Writing for the next reader

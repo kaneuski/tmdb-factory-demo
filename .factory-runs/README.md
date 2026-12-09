@@ -3,6 +3,9 @@
 Write one immutable Markdown file per run. This avoids merge conflicts between parallel
 routines and leaves enough structured evidence to measure the factory later.
 
+The one exception is [STATE.md](STATE.md), a compact summary that a human refreshes on
+purpose. Routines never write to it.
+
 Use a filename that is unique without coordination:
 
 ```

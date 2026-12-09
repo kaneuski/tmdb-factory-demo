@@ -80,7 +80,7 @@ comment are the handoff back to the unattended part of the factory.
 
 **STOP. Ask for approval before writing the queue entries.**
 
-After the approved handoff, write a unique `spec` run record under `docs/factory/runs/`.
+After the approved handoff, write a unique `spec` run record under `.factory-runs/`.
 
 ## Status file
 

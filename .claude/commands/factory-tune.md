@@ -12,7 +12,7 @@ constraints has none.
 ## Gather evidence
 
 Look at the last 30 days (or since `LAST_REVIEWED` in the charter). Use immutable records
-under `docs/factory/runs/` plus GitHub issue and PR timestamps:
+under `.factory-runs/` plus GitHub issue and PR timestamps:
 
 1. **Merged factory PRs.** How many, and how many needed human fixes after merge?
 2. **Escaped defects.** Anything that reached the default branch and later needed a fix.

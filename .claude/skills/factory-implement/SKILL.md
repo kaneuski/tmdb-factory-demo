@@ -150,7 +150,7 @@ Mark the PR as **draft** if any of these hold:
 
 Then replace the source issue's `factory:in-progress` label with
 `factory:awaiting-review`, link the PR on the issue, and write one unique `implement` run
-record under `docs/factory/runs/`.
+record under `.factory-runs/`.
 
 If the run stops after claiming the issue, move it to the correct live state before ending:
 

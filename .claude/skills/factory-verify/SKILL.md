@@ -57,8 +57,8 @@ they need it.
 
 Apply the label `factory:verified` or `factory:rejected`.
 
-Write one unique `verify` run record under `docs/factory/runs/`; do not append to
-`STATE.md`.
+Write one unique `verify` run record under `.factory-runs/`; do not append to
+`.factory-runs/STATE.md`.
 
 ## What this is for, and what it is not
 

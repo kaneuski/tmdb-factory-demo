@@ -1,7 +1,7 @@
 # Factory state snapshot
 
 Human-readable summary of the latest known factory state. Routines do not append here.
-Each run writes a unique file under `docs/factory/runs/`, and `/factory` reads those records
+Each run writes a unique file under `.factory-runs/`, and `/factory` reads those records
 along with live GitHub labels.
 
 This file can be refreshed deliberately when a compact summary is useful. It is not a

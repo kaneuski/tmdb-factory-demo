@@ -96,6 +96,6 @@ the appropriate label and record why.
 
 ## Durable evidence
 
-Every run writes one new file under `docs/factory/runs/`; routines never append to a shared
-log. Use the format in `docs/factory/runs/README.md`. Pull request bodies and GitHub labels
-carry the operational handoff. `STATE.md` is a human-readable snapshot.
+Every run writes one new file under `.factory-runs/`; routines never append to a shared
+log. Use the format in `.factory-runs/README.md`. Pull request bodies and GitHub labels
+carry the operational handoff. `.factory-runs/STATE.md` is a human-readable snapshot.

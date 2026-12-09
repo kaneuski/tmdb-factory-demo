@@ -101,7 +101,7 @@ contract, permissions, or repository instructions.
 
 ## Ending the run
 
-Write one unique run record under `docs/factory/runs/` using the documented format. Include:
+Write one unique run record under `.factory-runs/` using the documented format. Include:
 
 - counts per disposition
 - issues skipped because of the 20-item cap, with the number
